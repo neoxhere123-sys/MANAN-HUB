@@ -1,0 +1,11 @@
+:where(a, button, video[controls], [tabindex]):focus-visible {
+    outline: 4px solid var(--yellow, #FFD600);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 7px rgba(255, 214, 0, .28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

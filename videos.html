@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANAN HUB - Videos</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=2">
+<link rel="stylesheet" href="remote.css">
+<script src="remote.js" defer></script>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --yellow: #FFD600;
+    --black: #080808;
+    --surface: #121212;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--black);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+    padding: 45px 6% 65px;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    animation: fade-up .65s ease both;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: clamp(34px, 4vw, 49px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.logo-hub {
+    padding: 3px 10px 6px;
+    border-radius: 8px;
+    background: var(--yellow);
+    color: black;
+}
+
+.tagline {
+    color: #aaa;
+    font-size: 16px;
+}
+
+.floating-nav {
+    position: sticky;
+    top: 16px;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+    margin: 0 auto 34px;
+    padding: 8px;
+    border: 1px solid #303030;
+    border-radius: 999px;
+    background: rgba(20, 20, 20, .92);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+    backdrop-filter: blur(12px);
+    animation: fade-in .55s .12s ease both;
+}
+
+.floating-nav a {
+    padding: 11px 22px;
+    border-radius: 999px;
+    color: #ccc;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.floating-nav a:hover {
+    background: #292929;
+    color: white;
+}
+
+.floating-nav a.active {
+    background: var(--yellow);
+    color: black;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    opacity: 0;
+    transform: translateY(20px) scale(.985);
+    overflow: hidden;
+    border: 1px solid #242424;
+    border-radius: 11px;
+    background: var(--surface);
+    transition: opacity .45s ease var(--reveal-delay, 0ms),
+                transform .45s ease var(--reveal-delay, 0ms),
+                border-color .3s ease, box-shadow .3s ease;
+}
+
+.card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 214, 0, .6);
+    box-shadow: 0 0 10px rgba(255, 214, 0, .12),
+                0 0 30px rgba(255, 214, 0, .09),
+                0 12px 35px rgba(0, 0, 0, .5);
+}
+
+.card.is-visible:hover {
+    transform: translateY(-6px) scale(1);
+}
+
+.card video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050505;
+    object-fit: contain;
+}
+
+.card h2 {
+    padding: 15px 17px;
+    font-size: 16px;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+footer {
+    padding: 35px 10px 0;
+    color: #555;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.footer-github {
+    display: block;
+    margin-top: 7px;
+    color: #777;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.footer-github:hover {
+    color: var(--yellow);
+}
+
+@media (max-width: 850px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+    }
+}
+
+@media (max-width: 550px) {
+    main {
+        padding: 35px 5% 50px;
+    }
+
+    .floating-nav a {
+        padding: 9px 16px;
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header,
+    .floating-nav {
+        animation: none;
+    }
+
+    .card,
+    .card.is-visible,
+    .card:hover,
+    .card.is-visible:hover {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+</style>
+</head>
+<body>
+<main>
+    <header class="header">
+        <div class="logo">
+            <span>MANAN</span>
+            <span class="logo-hub">HUB</span>
+        </div>
+        <p class="tagline">Latest Manan MMS</p>
+    </header>
+
+    <nav class="floating-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="pictures.html">Photos</a>
+        <a href="videos.html" class="active" aria-current="page">Videos</a>
+    </nav>
+
+    <section class="gallery" aria-label="Video gallery">
+        <article class="card">
+            <video controls preload="metadata" playsinline aria-label="Video 01">
+                <source src="database/20260921_192653.mp4" type="video/mp4">
+                Your browser does not support HTML video playback.
+            </video>
+            <h2>Manan Poki Hunting</h2>
+        </article>
+        <article class="card">
+            <video controls preload="metadata" playsinline aria-label="Video 02">
+                <source src="database/20260921_194246.mp4" type="video/mp4">
+                Your browser does not support HTML video playback.
+            </video>
+            <h2>Random shit</h2>
+        </article>
+    </section>
+
+    <footer>
+        &copy; 2026 MANAN HUB
+        <a class="footer-github"
+           href="https://github.com/neoxhere123-sys/MANAN-HUB"
+           target="_blank"
+           rel="noopener noreferrer">GitHub ↗</a>
+    </footer>
+</main>
+<script>
+const videoCards = document.querySelectorAll(".gallery .card");
+
+videoCards.forEach((card, index) => {
+    card.style.setProperty("--reveal-delay", `${index * 100}ms`);
+});
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    videoCards.forEach((card) => {
+        revealObserver.observe(card);
+    });
+} else {
+    videoCards.forEach((card) => {
+        card.classList.add("is-visible");
+    });
+}
+</script>
+</body>
+</html>

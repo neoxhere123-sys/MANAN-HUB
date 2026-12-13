@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANAN HUB - Photos</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=2">
+<link rel="stylesheet" href="remote.css">
+<script src="remote.js" defer></script>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --yellow: #FFD600;
+    --black: #080808;
+    --surface: #121212;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--black);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+    padding: 45px 6% 65px;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    animation: fade-up .65s ease both;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: clamp(34px, 4vw, 49px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.logo-hub {
+    padding: 3px 10px 6px;
+    border-radius: 8px;
+    background: var(--yellow);
+    color: black;
+}
+
+.tagline {
+    color: #aaa;
+    font-size: 16px;
+}
+
+.floating-nav {
+    position: sticky;
+    top: 16px;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+    margin: 0 auto 34px;
+    padding: 8px;
+    border: 1px solid #303030;
+    border-radius: 999px;
+    background: rgba(20, 20, 20, .92);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+    backdrop-filter: blur(12px);
+    animation: fade-in .55s .12s ease both;
+}
+
+.floating-nav a {
+    padding: 11px 22px;
+    border-radius: 999px;
+    color: #ccc;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.floating-nav a:hover {
+    background: #292929;
+    color: white;
+}
+
+.floating-nav a.active {
+    background: var(--yellow);
+    color: black;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.card {
+    opacity: 0;
+    transform: translateY(20px) scale(.985);
+    overflow: hidden;
+    border: 1px solid #242424;
+    border-radius: 11px;
+    background: var(--surface);
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-align: left;
+    transition: opacity .45s ease var(--reveal-delay, 0ms),
+                transform .45s ease var(--reveal-delay, 0ms),
+                border-color .3s ease, box-shadow .3s ease;
+}
+
+.card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.card:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 214, 0, .6);
+    box-shadow: 0 0 10px rgba(255, 214, 0, .12),
+                0 0 30px rgba(255, 214, 0, .09),
+                0 12px 35px rgba(0, 0, 0, .5);
+}
+
+.card.is-visible:hover {
+    transform: translateY(-6px) scale(1);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #191919;
+    transition: transform .5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.055);
+}
+
+.card h2 {
+    padding: 15px 17px;
+    font-size: 16px;
+}
+
+#photoDialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: min(1100px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    overflow: hidden;
+    border: 1px solid #303030;
+    border-radius: 13px;
+    background: #141414;
+    color: white;
+}
+
+#photoDialog[open] {
+    animation: viewer-enter .22s ease-out both;
+}
+
+#photoDialog::backdrop {
+    background: rgba(0, 0, 0, .88);
+    backdrop-filter: blur(12px);
+    animation: backdrop-enter .22s ease-out both;
+}
+
+#photoDialog img {
+    display: block;
+    width: 100%;
+    max-height: calc(100vh - 100px);
+    object-fit: contain;
+    background: #090909;
+}
+
+#photoDialog h2 {
+    padding: 16px 20px;
+    font-size: 16px;
+}
+
+.dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .7);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.dialog-close:hover {
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: black;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes viewer-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes backdrop-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+footer {
+    padding: 35px 10px 0;
+    color: #555;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.footer-github {
+    display: block;
+    margin-top: 7px;
+    color: #777;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.footer-github:hover {
+    color: var(--yellow);
+}
+
+@media (max-width: 850px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    main {
+        padding: 35px 5% 50px;
+    }
+
+    .floating-nav a {
+        padding: 9px 16px;
+        font-size: 14px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header,
+    .floating-nav,
+    #photoDialog[open],
+    #photoDialog::backdrop {
+        animation: none;
+    }
+
+    .card,
+    .card.is-visible,
+    .card:hover,
+    .card.is-visible:hover,
+    .card img {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+</style>
+</head>
+<body>
+<main>
+    <header class="header">
+        <div class="logo">
+            <span>MANAN</span>
+            <span class="logo-hub">HUB</span>
+        </div>
+        <p class="tagline">Latest Manan MMS</p>
+    </header>
+
+    <nav class="floating-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="pictures.html" class="active" aria-current="page">Photos</a>
+        <a href="videos.html">Videos</a>
+    </nav>
+
+    <section class="gallery" id="gallery" aria-label="Photo gallery"></section>
+
+    <dialog id="photoDialog" aria-label="Photo viewer">
+        <button class="dialog-close" type="button" aria-label="Close photo">×</button>
+        <img id="dialogImage" src="" alt="">
+        <h2 id="dialogTitle"></h2>
+    </dialog>
+
+    <footer>
+        &copy; 2026 MANAN HUB
+        <a class="footer-github"
+           href="https://github.com/neoxhere123-sys/MANAN-HUB"
+           target="_blank"
+           rel="noopener noreferrer">GitHub ↗</a>
+    </footer>
+</main>
+
+<script>
+const photos = [
+    "20260921_204900.jpg",
+    "20260921_204901.jpg",
+    "20260921_204903.jpg",
+    "20260921_204905.jpg",
+    "20260921_204910.jpg",
+    "20260921_204952.jpg",
+    "20260921_204959.jpg",
+    "20260921_205007.jpg",
+    "20260921_205015.jpg",
+    "20260921_205030.jpg",
+    "20260921_205052.jpg",
+    "20260921_205059.jpg",
+    "20260921_205203.jpg",
+    "IMG_20260130_152635_673.webp",
+    "Screenshot_20260119_142330_Instagram.jpg",
+    "Screenshot_20260119_142341_Instagram.jpg",
+    "Screenshot_20260120_123342_Instagram.jpg",
+    "Screenshot_20260120_133351_Instagram.jpg",
+    "Screenshot_20260126_114202_ZeroTier One.jpg",
+    "Screenshot_20260126_212931_Instagram.jpg",
+    "Screenshot_20260128_175427_Instagram.jpg",
+    "Screenshot_20260128_175620_Instagram.jpg",
+    "Screenshot_20260128_180608_Instagram.jpg",
+    "Screenshot_20260128_180637_Instagram.jpg",
+    "Screenshot_20260129_155946_Instagram.jpg",
+    "Screenshot_20260129_160404_Instagram.jpg",
+    "Screenshot_20260130_160046_Instagram.jpg",
+    "Screenshot_20260201_172618_Instagram.jpg",
+    "Screenshot_20260201_172628_Instagram.jpg",
+    "Screenshot_20260202_154424_Instagram.jpg",
+    "Screenshot_20260202_154448_Instagram.jpg",
+    "Screenshot_20260202_154630_Instagram.jpg",
+    "Screenshot_20260205_183841_Instagram.jpg",
+    "Screenshot_20260206_174308_Instagram.jpg",
+    "Screenshot_20260206_174332_Instagram.jpg",
+    "Screenshot_20260206_174406_Instagram.jpg",
+];
+
+const gallery = document.getElementById("gallery");
+const photoDialog = document.getElementById("photoDialog");
+const dialogImage = document.getElementById("dialogImage");
+const dialogTitle = document.getElementById("dialogTitle");
+
+photos.forEach((filename, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "card";
+
+    const image = document.createElement("img");
+    image.src = `database/${filename}`;
+    image.alt = `Photo ${String(index + 1).padStart(2, "0")}`;
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    const title = document.createElement("h2");
+    title.textContent = image.alt;
+
+    card.setAttribute("aria-label", image.alt);
+    card.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
+    card.append(image, title);
+    card.addEventListener("click", () => {
+        dialogImage.src = image.src;
+        dialogImage.alt = image.alt;
+        dialogTitle.textContent = image.alt;
+        photoDialog.showModal();
+    });
+    gallery.appendChild(card);
+});
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    gallery.querySelectorAll(".card").forEach((card) => {
+        revealObserver.observe(card);
+    });
+} else {
+    gallery.querySelectorAll(".card").forEach((card) => {
+        card.classList.add("is-visible");
+    });
+}
+
+document.querySelector(".dialog-close").addEventListener("click", () => {
+    photoDialog.close();
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && photoDialog.open) {
+        photoDialog.close();
+    }
+});
+
+photoDialog.addEventListener("click", (event) => {
+    if (event.target === photoDialog) {
+        photoDialog.close();
+    }
+});
+</script>
+</body>
+</html>
