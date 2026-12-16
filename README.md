@@ -1,6 +1,6 @@
 # MANAN HUB
 
-A personal, static photo and video gallery built with HTML, CSS, and vanilla JavaScript. It has no build step or backend.
+Latest Manan MMSs provided here. Updated regularly.
 
 ## Features
 
@@ -29,12 +29,8 @@ python -m http.server 8000
 
 Open [http://localhost:8000](http://localhost:8000) in a browser. Stop the server with Ctrl+C.
 
-## Publish with GitHub Pages
+## View with Github pages
 
-1. Push the project to the `main` branch of the GitHub repository.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select `main` and `/(root)`, then save.
-5. After deployment, the site will be available at `https://neoxhere123-sys.github.io/MANAN-HUB/`.
+You can visit the github page for the website at `https://neoxhere123-sys.github.io/MANAN-HUB/`.
 
-The site and media in the public repository are publicly accessible. Only publish photos and videos you intend to share.
+**Neox_The_Great**
